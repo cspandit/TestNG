@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Suite">
+  <test thread-count="5" name="ELN">
+    <classes>
+      <class name="BaseSanity.AdminSideCases"/>
+      <class name="BaseSanity.InstallerSideCases"/>
+      <class name="BaseSanity.BaseCases" />
+    </classes>
+  </test> 
+  <test thread-count="5" name="SG">
+        <classes>
+            <class name="BaseSanity.SolargrafSideCase">
+                <methods>
+                    <exclude name="createProject"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite> 
+
+<!--Any methods inside a class can be exluded and included using 
+	<methods><exclude name="thodName"/></methods> - This will make sure all methods are executed except this 
+	<methods><include name="thodName"/></methods> - This will make sure only included methods are executed out of all
+-->
