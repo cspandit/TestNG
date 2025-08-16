@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="Suite">
+  <!-- Below to lines are steuping the two parameter url and user_name which can be extracted used used in test cases
+  @Parameters({"url", "user_name"}) -->
   <parameter name="url" value="www.google.com"></parameter>
   <parameter name="user_name" value="cspandit@gmail"></parameter>
+  <!-- ITestListeners is the is the interface which implements all test NG listeners
+   Class Listeners.java implements needed ITestListeners's method, Go and check -->
+  <listeners>
+  	<listener class-name="BaseSanity.Listeners"></listener>
+  </listeners>
   <test thread-count="5" name="ELN">
     <classes>
       <class name="BaseSanity.AdminSideCases"/>

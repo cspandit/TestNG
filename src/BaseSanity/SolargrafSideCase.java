@@ -1,12 +1,13 @@
 package BaseSanity;
 
+import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
 public class SolargrafSideCase {
 	@Test
 	public void createMaterial() {
-		System.out.println("Material Added");
+		Assert.assertFalse(true);
 		
 	}
 	@Test(dependsOnMethods= {"createMaterial"})

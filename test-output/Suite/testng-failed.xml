@@ -3,14 +3,18 @@
 <suite name="Failed suite [Suite]" guice-stage="DEVELOPMENT">
   <parameter name="user_name" value="cspandit@gmail"/>
   <parameter name="url" value="www.google.com"/>
-  <test thread-count="5" name="ELN(failed)">
+  <listeners>
+    <listener class-name="BaseSanity.Listeners"/>
+  </listeners>
+  <test thread-count="5" name="SG(failed)">
     <classes>
-      <class name="BaseSanity.AdminSideCases">
+      <class name="BaseSanity.SolargrafSideCase">
         <methods>
-          <include name="hitApiEndpoints"/>
-          <include name="AdminSideSetup"/>
+          <include name="createDesign"/>
+          <include name="createMaterial"/>
+          <include name="setUpDependecies"/>
         </methods>
-      </class> <!-- BaseSanity.AdminSideCases -->
+      </class> <!-- BaseSanity.SolargrafSideCase -->
     </classes>
-  </test> <!-- ELN(failed) -->
+  </test> <!-- SG(failed) -->
 </suite> <!-- Failed suite [Suite] -->
